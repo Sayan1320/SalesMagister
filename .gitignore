@@ -18,3 +18,7 @@ yarn-error.log*
 .vscode/
 .idea/
 *.swp 
+
+# Installers
+*.msi
+*.exe 
