@@ -5,7 +5,7 @@ Before starting, ensure you have completed:
 - ✅ Code pushed to Azure Repos
 - ✅ Azure App Service created and configured
 - ✅ `azure-pipelines.yml` file in your repository root
-- ✅ Service connection `sc-azure-sub` configured in Azure DevOps
+- ✅ Service connection `azsc-azure-sub` configured in Azure DevOps
 
 ## Step 1: Create Service Connection (If Not Already Done)
 
@@ -19,7 +19,7 @@ Before starting, ensure you have completed:
 2. Select **Azure Resource Manager**
 3. Choose **Service principal (automatic)**
 4. Select your **Subscription**
-5. Select **Resource group**: `rg-cts-vibeappwe2801`
+5. Select **Resource group**: `cts-vibeappwe280`
 6. **Service connection name**: `sc-azure-sub`
 7. **Description**: `Service connection for Sales-Magister deployment`
 8. Check **Grant access permission to all pipelines**
@@ -49,8 +49,8 @@ Before starting, ensure you have completed:
    ```
 3. In the Deploy stage, verify:
    - `azureSubscription: 'sc-azure-sub'` matches your service connection
-   - `appName: 'cts-vibeappwe2801-2'` matches your App Service name
-   - `resourceGroupName: 'rg-cts-vibeappwe2801'` matches your resource group
+   - `appName: 'CTS-VibeAppwe2801-2'` matches your App Service name
+   - `resourceGroupName: 'cts-vibeappwe280'` matches your resource group
 
 ### Save and Run Pipeline
 1. Click **Save and run**
@@ -80,7 +80,7 @@ Monitor the deployment:
 2. Click on each stage to see detailed logs if needed
 
 ### Test the Application
-1. Navigate to your App Service URL: `https://cts-vibeappwe2801-2.azurewebsites.net`
+1. Navigate to your App Service URL: `https://CTS-VibeAppwe2801-2.azurewebsites.net`
 2. Verify the React application loads correctly
 3. Test navigation between different routes to ensure SPA routing works
 4. Check browser console for any errors
@@ -177,7 +177,7 @@ If you need environment-specific variables:
 If routes don't work after deployment:
 ```bash
 # Check startup command in App Service
-az webapp config show --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801 --query linuxFxVersion
+az webapp config show --name CTS-VibeAppwe2801-2 --resource-group cts-vibeappwe280 --query linuxFxVersion
 
 # Verify PM2 is serving with SPA flag
 # Should see: pm2 serve /home/site/wwwroot --no-daemon --spa
@@ -192,10 +192,10 @@ az webapp config show --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeapp
 ### App Service Monitoring
 ```bash
 # View deployment history
-az webapp deployment list --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801
+az webapp deployment list --name CTS-VibeAppwe2801-2 --resource-group cts-vibeappwe280
 
 # Check app logs
-az webapp log tail --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801
+az webapp log tail --name CTS-VibeAppwe2801-2 --resource-group cts-vibeappwe280
 ```
 
 ## Expected Final Result
@@ -217,16 +217,16 @@ git commit -m "Initial commit with CI/CD pipeline"
 git push -u origin main
 
 # 2. Create Azure resources
-az group create --name rg-cts-vibeappwe2801 --location "East US"
-az appservice plan create --name plan-cts-vibeappwe2801 --resource-group rg-cts-vibeappwe2801 --is-linux --sku B1
-az webapp config set --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801 --linux-fx-version "NODE|18-lts"
+az group create --name cts-vibeappwe280 --location "East US"
+az appservice plan create --name plan-cts-vibeappwe280 --resource-group cts-vibeappwe280 --is-linux --sku B1
+az webapp config set --name CTS-VibeAppwe2801-2 --resource-group cts-vibeappwe280 --linux-fx-version "NODE|18-lts"
 
 # 3. Configure App Service
-az webapp config set --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801 --startup-file "pm2 serve /home/site/wwwroot --no-daemon --spa"
-az webapp config appsettings set --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801 --settings WEBSITE_NODE_DEFAULT_VERSION="18-lts"
+az webapp config set --name CTS-VibeAppwe2801-2 --resource-group cts-vibeappwe280 --startup-file "pm2 serve /home/site/wwwroot --no-daemon --spa"
+az webapp config appsettings set --name CTS-VibeAppwe2801-2 --resource-group cts-vibeappwe280 --settings WEBSITE_NODE_DEFAULT_VERSION="18-lts"
 
 # 4. Verify deployment
-curl -I https://cts-vibeappwe2801-2.azurewebsites.net
+curl -I https://CTS-VibeAppwe2801-2.azurewebsites.net
 ```
 
 Your Sales-Magister application is now fully deployed with enterprise-grade CI/CD!

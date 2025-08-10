@@ -13,7 +13,7 @@ az account set --subscription "your-subscription-id"
 ```bash
 # Create resource group (replace location as needed)
 az group create \
-  --name rg-cts-vibeappwe2801 \
+  --name cts-vibeappwe280 \
   --location "East US"
 ```
 
@@ -21,8 +21,8 @@ az group create \
 ```bash
 # Create Linux App Service Plan with Node.js support (only if needed)
 az appservice plan create \
-  --name plan-cts-vibeappwe2801 \
-  --resource-group rg-cts-vibeappwe2801 \
+  --name plan-cts-vibeappwe280 \
+  --resource-group cts-vibeappwe280 \
   --is-linux \
   --sku B1 \
   --location "East US"
@@ -32,8 +32,8 @@ az appservice plan create \
 ```bash
 # Update existing app service runtime (cts-vibeappwe2801-2 already exists)
 az webapp config set \
-  --name cts-vibeappwe2801-2 \
-  --resource-group rg-cts-vibeappwe2801 \
+  --name CTS-VibeAppwe2801-2 \
+  --resource-group cts-vibeappwe280 \
   --linux-fx-version "NODE|18-lts"
 ```
 
@@ -41,26 +41,26 @@ az webapp config set \
 ```bash
 # Set Node.js version
 az webapp config appsettings set \
-  --name cts-vibeappwe2801-2 \
-  --resource-group rg-cts-vibeappwe2801 \
+  --name CTS-VibeAppwe2801-2 \
+  --resource-group cts-vibeappwe280 \
   --settings WEBSITE_NODE_DEFAULT_VERSION="18-lts"
 
 # Set startup command for SPA with PM2
 az webapp config set \
-  --name cts-vibeappwe2801-2 \
-  --resource-group rg-cts-vibeappwe2801 \
+  --name CTS-VibeAppwe2801-2 \
+  --resource-group cts-vibeappwe280 \
   --startup-file "pm2 serve /home/site/wwwroot --no-daemon --spa"
 
 # Disable build during deployment (we're deploying pre-built files)
 az webapp config appsettings set \
-  --name cts-vibeappwe2801-2 \
-  --resource-group rg-cts-vibeappwe2801 \
+  --name CTS-VibeAppwe2801-2 \
+  --resource-group cts-vibeappwe280 \
   --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false"
 
 # Enable HTTPS only
 az webapp update \
-  --name cts-vibeappwe2801-2 \
-  --resource-group rg-cts-vibeappwe2801 \
+  --name CTS-VibeAppwe2801-2 \
+  --resource-group cts-vibeappwe280 \
   --https-only true
 ```
 
@@ -77,15 +77,15 @@ az webapp config set \
 ```bash
 # Get the default hostname
 az webapp show \
-  --name cts-vibeappwe2801-2 \
-  --resource-group rg-cts-vibeappwe2801 \
+  --name CTS-VibeAppwe2801-2 \
+  --resource-group cts-vibeappwe280 \
   --query defaultHostName \
   --output tsv
 
 # Get all app settings
 az webapp config appsettings list \
-  --name cts-vibeappwe2801-2 \
-  --resource-group rg-cts-vibeappwe2801 \
+  --name CTS-VibeAppwe2801-2 \
+  --resource-group cts-vibeappwe280 \
   --output table
 ```
 
@@ -94,21 +94,21 @@ az webapp config appsettings list \
 # If you have a custom domain, add it
 az webapp config hostname add \
   --webapp-name cts-vibeappwe2801-2 \
-  --resource-group rg-cts-vibeappwe2801 \
+  --resource-group cts-vibeappwe280 \
   --hostname yourdomain.com
 
 # Enable SSL for custom domain
 az webapp config ssl bind \
   --certificate-thumbprint your-cert-thumbprint \
   --ssl-type SNI \
-  --name cts-vibeappwe2801-2 \
-  --resource-group rg-cts-vibeappwe2801
+  --name CTS-VibeAppwe2801-2 \
+  --resource-group cts-vibeappwe280
 ```
 
 ## Expected Results
 After running these commands, you should have:
-- ✅ Resource Group: `rg-cts-vibeappwe2801`
-- ✅ App Service Plan: `plan-cts-vibeappwe2801` (Linux B1)
+- ✅ Resource Group: `cts-vibeappwe280`
+- ✅ App Service Plan: `plan-cts-vibeappwe280` (Linux B1)
 - ✅ Web App: `cts-vibeappwe2801-2`
 - ✅ Runtime: Node.js 18 LTS
 - ✅ SPA routing enabled with PM2
@@ -121,5 +121,5 @@ Visit: `https://cts-vibeappwe2801-2.azurewebsites.net` (will show default page u
 ## Cleanup (if needed)
 ```bash
 # Delete the entire resource group and all resources (CAUTION!)
-az group delete --name rg-cts-vibeappwe2801 --yes --no-wait
+az group delete --name cts-vibeappwe280 --yes --no-wait
 ```
