@@ -29,7 +29,7 @@ export class SupplyAgent {
   async handleInventoryChanged(event) {
     const { sku } = event.payload;
     const inventoryStore = useInventoryStore.getState();
-    const item = inventoryStore.inventory.find(i => i.sku === sku);
+    const item = (inventoryStore.items || []).find(i => i.sku === sku);
     
     if (!item) return;
     
@@ -80,7 +80,7 @@ export class SupplyAgent {
    */
   performInventoryCheck() {
     const inventoryStore = useInventoryStore.getState();
-    const items = inventoryStore.inventory;
+    const items = inventoryStore.items || [];
     
     let alertsGenerated = 0;
     

@@ -67,8 +67,60 @@ export const generateInventory = () => {
     });
   });
   
+  // Add more variety for robust testing
+  const additionalVarietyItems = [
+    { name: 'Smart Sensor Array', status: 'critical', stockMultiplier: 0.05 },
+    { name: 'Industrial Motor Unit', status: 'critical', stockMultiplier: 0.08 },
+    { name: 'Precision Gauge Kit', status: 'low', stockMultiplier: 0.3 },
+    { name: 'Network Switch Module', status: 'low', stockMultiplier: 0.4 },
+    { name: 'Backup Power Cell', status: 'good', stockMultiplier: 1.2 },
+    { name: 'Safety Override Panel', status: 'good', stockMultiplier: 1.8 },
+    { name: 'Temperature Regulator', status: 'critical', stockMultiplier: 0.1 },
+    { name: 'Pressure Valve Assembly', status: 'low', stockMultiplier: 0.6 },
+    { name: 'Communication Hub', status: 'good', stockMultiplier: 2.0 },
+    { name: 'Diagnostic Tool Set', status: 'good', stockMultiplier: 1.5 }
+  ];
+
+  // Add variety items
+  additionalVarietyItems.forEach((variety, i) => {
+    if (items.length >= 156) return;
+    
+    const baseIndex = demoScenarios.length + i;
+    const dailyDemand = Math.floor(Math.random() * 30) + 8;
+    const reorderPoint = dailyDemand * (Math.floor(Math.random() * 12) + 6);
+    const maxStock = reorderPoint * (Math.floor(Math.random() * 4) + 2);
+    const currentStock = Math.floor(reorderPoint * variety.stockMultiplier);
+    const backorders = variety.status === 'critical' ? Math.floor(Math.random() * dailyDemand * 2) + 5 : 
+                      variety.status === 'low' ? Math.floor(Math.random() * dailyDemand) : 0;
+    
+    items.push({
+      id: nanoid(),
+      sku: `SKU-${(baseIndex + 1).toString().padStart(4, '0')}`,
+      name: variety.name,
+      currentStock,
+      stock: currentStock,
+      maxStock,
+      reorderPoint,
+      dailyDemand,
+      supplierETA_days: Math.floor(Math.random() * 25) + 7,
+      backorders,
+      unitCost: Math.floor(Math.random() * 800) + 100,
+      category: categories[Math.floor(Math.random() * categories.length)],
+      subcategory: 'Industrial',
+      supplier: suppliers[Math.floor(Math.random() * suppliers.length)],
+      location: locations[Math.floor(Math.random() * locations.length)],
+      avgMonthlyUsage: dailyDemand * 30,
+      peakSeason: ['Q1', 'Q2', 'Q3', 'Q4'][Math.floor(Math.random() * 4)],
+      turnoverRate: Math.floor(Math.random() * 15) + 3,
+      qualityRating: Math.floor(Math.random() * 2) + 4,
+      defectRate: Math.random() * 0.05,
+      lastOrderDate: new Date(Date.now() - Math.floor(Math.random() * 120) * 24 * 60 * 60 * 1000).toISOString(),
+      status: variety.status
+    });
+  });
+
   // Fill the rest with random items to reach 156 total
-  for (let i = demoScenarios.length; i < 156; i++) {
+  for (let i = items.length; i < 156; i++) {
     const dailyDemand = Math.floor(Math.random() * 50) + 5;
     const reorderPoint = dailyDemand * (Math.floor(Math.random() * 10) + 5);
     const maxStock = reorderPoint * (Math.floor(Math.random() * 3) + 2);
