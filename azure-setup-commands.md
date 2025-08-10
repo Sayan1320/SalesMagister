@@ -9,59 +9,58 @@ az login
 az account set --subscription "your-subscription-id"
 ```
 
-## 1. Create Resource Group
+## 1. Create Resource Group (if not exists)
 ```bash
 # Create resource group (replace location as needed)
 az group create \
-  --name rg-sales-magister \
+  --name rg-cts-vibeappwe2801 \
   --location "East US"
 ```
 
-## 2. Create App Service Plan (Linux)
+## 2. Create App Service Plan (Linux) - if needed
 ```bash
-# Create Linux App Service Plan with Node.js support
+# Create Linux App Service Plan with Node.js support (only if needed)
 az appservice plan create \
-  --name plan-sales-magister \
-  --resource-group rg-sales-magister \
+  --name plan-cts-vibeappwe2801 \
+  --resource-group rg-cts-vibeappwe2801 \
   --is-linux \
   --sku B1 \
   --location "East US"
 ```
 
-## 3. Create App Service (Web App)
+## 3. Configure Existing App Service
 ```bash
-# Create the web app with Node 18 runtime
-az webapp create \
-  --name sales-magister-web \
-  --resource-group rg-sales-magister \
-  --plan plan-sales-magister \
-  --runtime "NODE:18-lts"
+# Update existing app service runtime (cts-vibeappwe2801-2 already exists)
+az webapp config set \
+  --name cts-vibeappwe2801-2 \
+  --resource-group rg-cts-vibeappwe2801 \
+  --linux-fx-version "NODE|18-lts"
 ```
 
 ## 4. Configure App Service Settings
 ```bash
 # Set Node.js version
 az webapp config appsettings set \
-  --name sales-magister-web \
-  --resource-group rg-sales-magister \
+  --name cts-vibeappwe2801-2 \
+  --resource-group rg-cts-vibeappwe2801 \
   --settings WEBSITE_NODE_DEFAULT_VERSION="18-lts"
 
 # Set startup command for SPA with PM2
 az webapp config set \
-  --name sales-magister-web \
-  --resource-group rg-sales-magister \
+  --name cts-vibeappwe2801-2 \
+  --resource-group rg-cts-vibeappwe2801 \
   --startup-file "pm2 serve /home/site/wwwroot --no-daemon --spa"
 
 # Disable build during deployment (we're deploying pre-built files)
 az webapp config appsettings set \
-  --name sales-magister-web \
-  --resource-group rg-sales-magister \
+  --name cts-vibeappwe2801-2 \
+  --resource-group rg-cts-vibeappwe2801 \
   --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false"
 
 # Enable HTTPS only
 az webapp update \
-  --name sales-magister-web \
-  --resource-group rg-sales-magister \
+  --name cts-vibeappwe2801-2 \
+  --resource-group rg-cts-vibeappwe2801 \
   --https-only true
 ```
 
@@ -78,15 +77,15 @@ az webapp config set \
 ```bash
 # Get the default hostname
 az webapp show \
-  --name sales-magister-web \
-  --resource-group rg-sales-magister \
+  --name cts-vibeappwe2801-2 \
+  --resource-group rg-cts-vibeappwe2801 \
   --query defaultHostName \
   --output tsv
 
 # Get all app settings
 az webapp config appsettings list \
-  --name sales-magister-web \
-  --resource-group rg-sales-magister \
+  --name cts-vibeappwe2801-2 \
+  --resource-group rg-cts-vibeappwe2801 \
   --output table
 ```
 
@@ -94,33 +93,33 @@ az webapp config appsettings list \
 ```bash
 # If you have a custom domain, add it
 az webapp config hostname add \
-  --webapp-name sales-magister-web \
-  --resource-group rg-sales-magister \
+  --webapp-name cts-vibeappwe2801-2 \
+  --resource-group rg-cts-vibeappwe2801 \
   --hostname yourdomain.com
 
 # Enable SSL for custom domain
 az webapp config ssl bind \
   --certificate-thumbprint your-cert-thumbprint \
   --ssl-type SNI \
-  --name sales-magister-web \
-  --resource-group rg-sales-magister
+  --name cts-vibeappwe2801-2 \
+  --resource-group rg-cts-vibeappwe2801
 ```
 
 ## Expected Results
 After running these commands, you should have:
-- ✅ Resource Group: `rg-sales-magister`
-- ✅ App Service Plan: `plan-sales-magister` (Linux B1)
-- ✅ Web App: `sales-magister-web`
+- ✅ Resource Group: `rg-cts-vibeappwe2801`
+- ✅ App Service Plan: `plan-cts-vibeappwe2801` (Linux B1)
+- ✅ Web App: `cts-vibeappwe2801-2`
 - ✅ Runtime: Node.js 18 LTS
 - ✅ SPA routing enabled with PM2
 - ✅ HTTPS enforced
 - ✅ Ready for deployment via Azure DevOps
 
 ## Verification
-Visit: `https://sales-magister-web.azurewebsites.net` (will show default page until first deployment)
+Visit: `https://cts-vibeappwe2801-2.azurewebsites.net` (will show default page until first deployment)
 
 ## Cleanup (if needed)
 ```bash
-# Delete the entire resource group and all resources
-az group delete --name rg-sales-magister --yes --no-wait
+# Delete the entire resource group and all resources (CAUTION!)
+az group delete --name rg-cts-vibeappwe2801 --yes --no-wait
 ```

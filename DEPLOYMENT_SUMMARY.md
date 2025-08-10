@@ -21,21 +21,21 @@ az login
 az account set --subscription "your-subscription-id"
 
 # Create all resources
-az group create --name rg-sales-magister --location "East US"
-az appservice plan create --name plan-sales-magister --resource-group rg-sales-magister --is-linux --sku B1 --location "East US"
-az webapp create --name sales-magister-web --resource-group rg-sales-magister --plan plan-sales-magister --runtime "NODE:18-lts"
+az group create --name rg-cts-vibeappwe2801 --location "East US"
+az appservice plan create --name plan-cts-vibeappwe2801 --resource-group rg-cts-vibeappwe2801 --is-linux --sku B1 --location "East US"
+az webapp config set --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801 --linux-fx-version "NODE|18-lts"
 
 # Configure for React SPA
-az webapp config appsettings set --name sales-magister-web --resource-group rg-sales-magister --settings WEBSITE_NODE_DEFAULT_VERSION="18-lts"
-az webapp config set --name sales-magister-web --resource-group rg-sales-magister --startup-file "pm2 serve /home/site/wwwroot --no-daemon --spa"
-az webapp config appsettings set --name sales-magister-web --resource-group rg-sales-magister --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false"
-az webapp update --name sales-magister-web --resource-group rg-sales-magister --https-only true
+az webapp config appsettings set --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801 --settings WEBSITE_NODE_DEFAULT_VERSION="18-lts"
+az webapp config set --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801 --startup-file "pm2 serve /home/site/wwwroot --no-daemon --spa"
+az webapp config appsettings set --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801 --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false"
+az webapp update --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801 --https-only true
 ```
 
 ### 3. Azure DevOps Pipeline Setup
 1. **Create Service Connection**: 
    - Go to Project Settings → Service connections → New → Azure Resource Manager
-   - Name: `sc-azure-sub`, Resource Group: `rg-sales-magister`
+   - Name: `sc-azure-sub`, Resource Group: `rg-cts-vibeappwe2801`
 
 2. **Create Pipeline**:
    - Pipelines → New pipeline → Azure Repos Git → Select repository
@@ -45,10 +45,10 @@ az webapp update --name sales-magister-web --resource-group rg-sales-magister --
 ### 4. Verify Deployment
 ```bash
 # Check app status
-curl -I https://sales-magister-web.azurewebsites.net
+curl -I https://cts-vibeappwe2801-2.azurewebsites.net
 
 # View app settings
-az webapp config appsettings list --name sales-magister-web --resource-group rg-sales-magister --output table
+az webapp config appsettings list --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801 --output table
 ```
 
 ## 📁 Files Created/Updated
@@ -83,11 +83,11 @@ az webapp config appsettings list --name sales-magister-web --resource-group rg-
 ## 🏗️ Azure Infrastructure
 
 ### Created Resources
-- **Resource Group**: `rg-sales-magister`
-- **App Service Plan**: `plan-sales-magister` (Linux B1)
-- **Web App**: `sales-magister-web`
+- **Resource Group**: `rg-cts-vibeappwe2801`
+- **App Service Plan**: `plan-cts-vibeappwe2801` (Linux B1)
+- **Web App**: `cts-vibeappwe2801-2`
 - **Runtime**: Node.js 18 LTS
-- **URL**: https://sales-magister-web.azurewebsites.net
+- **URL**: https://cts-vibeappwe2801-2.azurewebsites.net
 
 ### Key Configurations
 - **SPA Routing**: PM2 serves with `--spa` flag for client-side routing
@@ -135,7 +135,7 @@ Code Push → Build (Node.js) → Test → Package → Deploy → Configure → 
 ## 🚨 Next Steps After Deployment
 
 ### Immediate Actions
-1. **Test Application**: Visit https://sales-magister-web.azurewebsites.net
+1. **Test Application**: Visit https://cts-vibeappwe2801-2.azurewebsites.net
 2. **Verify Routes**: Test all React routes work correctly
 3. **Check Console**: Ensure no JavaScript errors
 4. **Mobile Testing**: Verify responsive design
@@ -166,16 +166,16 @@ REACT_APP_VERSION=$(Build.BuildNumber)
 ### Deployment Issues
 ```bash
 # Restart App Service
-az webapp restart --name sales-magister-web --resource-group rg-sales-magister
+az webapp restart --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801
 
 # Check deployment logs
-az webapp log tail --name sales-magister-web --resource-group rg-sales-magister
+az webapp log tail --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801
 ```
 
 ### SPA Routing Problems
 ```bash
 # Verify startup command
-az webapp config show --name sales-magister-web --resource-group rg-sales-magister --query linuxFxVersion
+az webapp config show --name cts-vibeappwe2801-2 --resource-group rg-cts-vibeappwe2801 --query linuxFxVersion
 ```
 
 ## ✅ Success Criteria
@@ -191,7 +191,7 @@ Your deployment is successful when:
 ## 📞 Support Resources
 
 - **Azure DevOps**: https://dev.azure.com/Vibects8/2309801
-- **App Service**: https://portal.azure.com (search: sales-magister-web)
+- **App Service**: https://portal.azure.com (search: cts-vibeappwe2801-2)
 - **Pipeline Logs**: Available in Azure DevOps → Pipelines
 - **App Logs**: Available in Azure Portal → App Service → Log stream
 
