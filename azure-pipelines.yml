@@ -10,6 +10,9 @@ pool:
 variables:
   nodeVersion: '18.x'
   buildConfiguration: 'production'
+  azureSubscription: 'sc-azure-sub'
+  appServiceName: 'CTS-VibeAppwe2801-2'
+  resourceGroupName: 'cts-vibeappwe280'
 
 stages:
 - stage: Build
@@ -73,9 +76,9 @@ stages:
           
           - task: AzureWebApp@1
             inputs:
-              azureSubscription: 'sc-azure-sub'
+              azureSubscription: '$(azureSubscription)'
               appType: 'webAppLinux'
-              appName: 'CTS-VibeAppwe2801-2'
+              appName: '$(appServiceName)'
               package: '$(System.ArtifactsDirectory)/sales-magister-build/sales-magister-*.zip'
               runtimeStack: 'NODE|18-lts'
               startUpCommand: 'pm2 serve /home/site/wwwroot --no-daemon --spa'
@@ -84,9 +87,9 @@ stages:
           
           - task: AzureAppServiceSettings@1
             inputs:
-              azureSubscription: 'sc-azure-sub'
-              appName: 'CTS-VibeAppwe2801-2'
-              resourceGroupName: 'cts-vibeappwe280'
+              azureSubscription: '$(azureSubscription)'
+              appName: '$(appServiceName)'
+              resourceGroupName: '$(resourceGroupName)'
               appSettings: |
                 [
                   {
