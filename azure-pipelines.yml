@@ -8,11 +8,11 @@ pool:
   vmImage: 'ubuntu-latest'
 
 variables:
-  nodeVersion: '18.x'
+  nodeVersion: '22.x'
   buildConfiguration: 'production'
-  azureSubscription: 'sc-azure-sub'
-  appServiceName: 'CTS-VibeAppwe2801-2'
-  resourceGroupName: 'cts-vibeappwe280'
+  azureSubscription: 'cb6255850a-vibecode02-az'
+  appServiceName: 'CTS-VibeAppso21213-3'
+  resourceGroupName: 'CTS-VibeAppso2121'
 
 stages:
 - stage: Build
